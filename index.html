@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Hospital Care Intelligence System</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f3f4f6;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#1f3c88;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    width:50%;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:15px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:5px;
+    font-size:18px;
+}
+
+.badge{
+    background:#ffe4e6;
+    color:red;
+    padding:5px 10px;
+    border-radius:10px;
+}
+
+footer{
+    text-align:center;
+    margin-top:20px;
+    color:gray;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚑 Pre-Hospital Care Intelligence System</h1>
+
+<div class="container">
+
+<div class="card">
+<h2>Ambulance (EMT Input)</h2>
+
+<label>Chief Complaint</label>
+<input type="text" id="complaint" placeholder="Enter complaint">
+
+<label>Heart Rate (bpm)</label>
+<input type="number" id="hr">
+
+<label>Oxygen Saturation (%)</label>
+<input type="number" id="spo2">
+
+<label>Systolic BP (mmHg)</label>
+<input type="number" id="bp">
+
+<label>Respiratory Rate</label>
+<input type="number" id="rr">
+
+<label>ETA to Hospital (minutes)</label>
+<input type="number" id="eta">
+
+<button onclick="updateDashboard()">Send to Hospital</button>
+</div>
+
+<div class="card">
+<h2>Hospital Dashboard</h2>
+
+<p><b>ETA:</b> <span id="outEta">-</span> minutes</p>
+
+<p><b>Severity:</b> <span class="badge" id="severity">-</span></p>
+
+<p><b>Suspected Conditions:</b><br>
+<span id="condition">-</span></p>
+
+<p><b>Teams to Prepare:</b></p>
+<ul id="teams"></ul>
+
+<p><b>Equipment:</b></p>
+<ul id="equipment"></ul>
+
+<p><b>Fast-track Pathway:</b></p>
+<span id="pathway">-</span>
+
+</div>
+
+</div>
+
+<footer>
+Hackathon Demo • Rule-based AI • No backend required
+</footer>
+
+<script>
+function updateDashboard(){
+
+let complaint=document.getElementById("complaint").value;
+let hr=parseInt(document.getElementById("hr").value);
+let spo2=parseInt(document.getElementById("spo2").value);
+let bp=parseInt(document.getElementById("bp").value);
+let rr=parseInt(document.getElementById("rr").value);
+let eta=document.getElementById("eta").value;
+
+document.getElementById("outEta").innerText=eta;
+
+if(hr>130 || spo2<90 || bp<90){
+    document.getElementById("severity").innerText="CRITICAL";
+    document.getElementById("condition").innerText="Cardiac Emergency";
+
+    document.getElementById("teams").innerHTML=
+    "<li>ER Team</li><li>ICU On-call</li><li>Cardiologist</li>";
+
+    document.getElementById("equipment").innerHTML=
+    "<li>Ventilator</li><li>Defibrillator</li><li>Oxygen</li>";
+
+    document.getElementById("pathway").innerText="Cath Lab";
+}
+else{
+    document.getElementById("severity").innerText="MODERATE";
+    document.getElementById("condition").innerText="Stable";
+
+    document.getElementById("teams").innerHTML=
+    "<li>ER Team</li>";
+
+    document.getElementById("equipment").innerHTML=
+    "<li>Monitor</li>";
+
+    document.getElementById("pathway").innerText="General Ward";
+}
+}
+</script>
+
+</body>
+</html>
